@@ -118,22 +118,16 @@ Public users can view:
 
 # Project Setup
 
-## 1 Clone Repository
-
-```bash
-git clone <your-repository-url>
-cd cms-publishing-api
-
-2 Install Dependencies
+# Install Dependencies
 npm install
 
-4 Run Project Using Docker
+# Run Project Using Docker
 
-Start all services:
+# Start all services:
 
 docker compose up --build
 
-Services started:
+# Services started:
 
 API Server
 
@@ -141,7 +135,7 @@ PostgreSQL Database
 
 Redis Server
 
-5 Run Background Worker
+# Run Background Worker
 
 Open another terminal and run:
 
@@ -149,22 +143,23 @@ docker exec -it cms_api node src/workers/publishWorker.js
 
 The worker will process scheduled publishing jobs.
 
-API Base URL
+# API Base URL
 http://localhost:5000
 API Endpoints
 Root Endpoint
 
 Check if server is running.
 
-GET /
+# GET /
 
 Response:
 
 {
  "message": "CMS Publishing API Running"
 }
-Authentication APIs
-Register User
+
+# Authentication APIs
+# Register User
 POST /auth/register
 
 Example Body:
@@ -174,7 +169,7 @@ Example Body:
  "email": "prasad@example.com",
  "password": "123456"
 }
-Login User
+# Login User
 POST /auth/login
 
 Example Body:
@@ -192,7 +187,7 @@ Response:
 
 Use this token for protected routes.
 
-Post Management APIs
+# Post Management APIs
 
 Authorization Header Required:
 
@@ -206,7 +201,7 @@ Body:
  "title": "My First Post",
  "content": "This is the content of my first post"
 }
-Get All Posts
+# Get All Posts
 GET /posts
 Get Post by ID
 GET /posts/:id
@@ -214,7 +209,7 @@ GET /posts/:id
 Example:
 
 GET /posts/1
-Update Post
+# Update Post
 PUT /posts/:id
 
 Example:
@@ -227,14 +222,14 @@ Body:
  "title": "Updated Post",
  "content": "Updated content"
 }
-Delete Post
+# Delete Post
 DELETE /posts/:id
 
 Example:
 
 DELETE /posts/1
 Post Revision APIs
-Get Revision History
+# Get Revision History
 GET /posts/:id/revisions
 
 Example:
@@ -262,14 +257,14 @@ Body:
 
 The job will be added to the queue and processed by the worker.
 
-Public APIs
+# Public APIs
 
 These APIs are accessible without authentication.
 
 Get Published Posts
 GET /public/posts
 
-Pagination Example:
+# Pagination Example:
 
 GET /public/posts?page=1&limit=5
 Search Posts
@@ -280,7 +275,7 @@ Example:
 GET /public/search?q=node
 Database Schema
 
-Main tables:
+# Main tables:
 
 User
 
@@ -294,7 +289,7 @@ One user can create multiple posts
 
 Each post can have multiple revisions
 
-Testing the Project
+# Testing the Project
 
 Recommended tool:
 
@@ -311,4 +306,4 @@ Test order:
 7 Schedule post
 8 Run worker
 9 Check public API
-```
+
